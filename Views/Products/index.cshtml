@@ -1,0 +1,47 @@
+@using MvcADO_Demo.Models
+@using System.Data
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>Products</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Tables.Count > 0)
+        {
+            var productsTable = Model.Tables[0] as DataTable;
+            if (productsTable != null && productsTable.Rows.Count > 0)
+            {
+                foreach (DataRow row in productsTable.Rows)
+                {
+                    <tr>
+                        <td>@(row["Id"]?.ToString() ?? "N/A")</td>
+                        <td>@(row["Name"]?.ToString() ?? "N/A")</td>
+                        <td>@(row["Price"]?.ToString() ?? "0")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">No products found.</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3">No data available.</td>
+            </tr>
+        }
+    </tbody>
+</table>
